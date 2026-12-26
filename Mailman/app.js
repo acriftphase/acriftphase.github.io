@@ -77,7 +77,7 @@ if (listing) {
   get('#store-title').textContent = 'Buy it once.'
   get('#store-copy').textContent = 'Buy once on the Mac App Store. Apple handles your purchase, installation and updates.'
   get('#where').textContent = 'Mail Man is available exclusively on the Mac App Store for Apple silicon Macs.'
-  get('#faq details:first-child p').textContent = 'No Mail Man subscription. The Mac app is a one-time purchase. Your existing email service and any paid AI provider you choose have their own terms.'
+  get('#subscription-answer').textContent = 'No Mail Man subscription. The Mac app is a one-time purchase. Your existing email service and any paid AI provider you choose have their own terms.'
   get('.intro .actions').prepend(get('.intro [data-store]'))
   get('.intro [data-store]').className = 'primary'
   get('.intro [data-store]').textContent = 'View on Mac App Store'

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 440" fill="none">
+<title>Pip, the Mail Man courier</title>
+<g stroke="#102952" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<!-- tail and feet -->
+<path fill="#2153d8" d="M204 237 73 202Q42 196 54 218L119 267Q76 270 89 292Q108 311 224 281Z"/>
+<path fill="#102952" d="m164 258-60-2 14 12 53 4"/>
+<path fill="#ffbd38" d="m216 295-45 36-23-3q-15 0-9 12l13 7-14 11q-7 14 9 13l37-19 52-39m29 4-33 40-26-2q-10 4-2 12l13 6-10 11q-3 12 10 9l29-18 42-47"/>
+<!-- far wing -->
+<path d="M259 184Q302 137 297 39Q301 16 319 36Q359 89 342 149L318 196Z" fill="#2a62f4"/>
+<!-- body -->
+<path fill="#2761f6" d="M139 246C208 234 242 184 292 132 358 63 455 109 451 202 448 271 380 338 282 338 214 338 163 302 139 246Z"/>
+<path fill="#fffefa" stroke="none" d="M195 306Q273 304 317 229C357 165 389 211 446 195 458 268 339 393 195 306Z"/>
+<path d="M451 202C448 271 380 338 282 338 214 338 163 302 139 246"/>
+<!-- face -->
+<ellipse cx="389" cy="157" rx="9" ry="14" fill="#102952" stroke="none"/>
+<circle cx="392" cy="152" r="3" fill="white" stroke="none"/>
+<path d="M377 127q12-9 24 0" stroke-width="5"/>
+<ellipse cx="363" cy="181" rx="16" ry="8" fill="#ff9683" stroke="none"/>
+<path fill="#ffb935" d="M432 152q38-1 65 27l-64 3q-13-13-1-30Z"/>
+<path fill="#ff8536" d="M427 176q18 28 54 4Z"/>
+<!-- hat -->
+<g transform="rotate(-15 338 104)">
+<path d="M284 113Q230 47 255 43L373 34Q420 28 396 71L386 101Z" fill="#2860f4"/>
+<path d="M277 86Q334 71 392 82L391 100 283 112Z" fill="#fa553e"/>
+<path d="M282 111Q357 87 443 105Q416 137 344 107Z" fill="#102952"/>
+<circle cx="349" cy="65" r="17" fill="#ffca46" stroke-width="5"/>
+<path d="m342 65 6 5 9-11" stroke-width="4"/>
+</g>
+<!-- satchel strap -->
+<path d="M293 137Q346 178 333 265L312 263Q319 197 276 155Z" fill="#ff654e"/>
+<g transform="rotate(-14 307 286)">
+<rect x="223" y="251" width="157" height="104" rx="20" fill="#dc4137"/>
+<rect x="240" y="253" width="140" height="102" rx="17" fill="#ff5844"/>
+<path d="M231 257q0-14 18-14h119q18 0 18 16v24q0 19-20 19H260q-20 0-20-19Z" fill="#ff7155"/>
+<rect x="301" y="286" width="22" height="29" rx="6" fill="#ffd14e" stroke-width="5"/>
+</g>
+<!-- left wing -->
+<path d="M260 235C207 256 152 229 127 186Q112 161 146 168 94 133 93 114 91 99 132 111 93 74 101 62 106 52 134 66 192 100 245 112 301 128 296 192" fill="#377aff"/>
+<path d="M132 111q22 15 67 28m-53 29q16 9 39 13" stroke-width="5"/>
+<path d="M161 100q28 17 79 28" stroke="#8fc6ff" stroke-width="6"/>
+<!-- letter -->
+<g transform="rotate(13 463 228)">
+<rect x="398" y="178" width="126" height="90" rx="9" fill="#fffef9"/>
+<path d="m404 260 42-41m72 41-42-41" stroke="#91b5de" stroke-width="4"/>
+<path d="m401 185 52 44q8 6 16 0l52-44" stroke-width="5"/>
+<path d="m418 249 8-8m45 13 7-7" stroke="none"/>
+</g>
+<path fill="#ffbd38" d="m435 169 62 10-66 4" />
+</g></svg>

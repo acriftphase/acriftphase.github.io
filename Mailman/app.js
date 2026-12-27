@@ -2,7 +2,7 @@ const get = s => document.querySelector(s)
 const shot = get('#shot'), zoom = get('#lightbox'), demo = get('#demo'), panel = get('#panel')
 const views = {
   Today: ['Today screen with five inboxes and eleven messages waiting for replies','Five inboxes. Two businesses. One list of 11 messages marked for a reply.'],
-  Reply: ['A draft reply from the Northstar mailbox','Read the original request, check the sending address and edit the suggested reply.'],
+  Reply: ['A draft reply from the Northstar mailbox','Reply to Kevin from Northstar, then move to the next business without switching inboxes.'],
   Shared: ['Pricing request sent to a shared Microsoft 365 mailbox','Rachel wrote to Northstar Ops. Replying uses the shared address and its signature, even from All Inboxes.']
 }
 document.querySelectorAll('[data-view]').forEach(button => button.onclick = () => {
@@ -48,7 +48,7 @@ function draw(){
     const identity = ['Northstar Ops · Shared mailbox','Bluepeak · Second business','Northstar · Individual mailbox'][index]
     const kind = ['shared','business','work'][index]
     const signature = ['Alex Morgan · Northstar Operations', 'Alex Morgan · Bluepeak', 'Alex Morgan · Northstar Analytics'][index]
-    panel.innerHTML = '<div class="meta">'+(index+1)+' of 3 · '+name+'</div><h3 tabindex="-1">'+subject+'</h3><p>'+body+'</p><label class="identity '+kind+'" for="draft">Reply from '+address+'<small>'+identity+'</small></label><textarea id="draft" autocomplete="off" spellcheck="false"></textarea><div class="signature">Signature <strong>'+signature+'</strong></div><div class="actions"><button class="primary" id="send">Simulate send</button><button id="skip">Skip</button></div><small>Fictional mail. Nothing leaves this page.</small>'
+    panel.innerHTML = '<div class="meta">'+(index+1)+' of 3 · '+name+'</div><h3 tabindex="-1">'+subject+'</h3><p>'+body+'</p><label class="identity '+kind+'" for="draft">Reply from '+address+'<small>'+identity+'</small></label><textarea id="draft" autocomplete="off" spellcheck="false"></textarea><div class="signature">Signature <strong>'+signature+'</strong></div><div class="actions"><button class="primary" id="send">Simulate send</button><button id="skip">Skip</button></div><small>Sample reply for this demo. Edit it or skip ahead. Nothing is sent.</small>'
     get('#draft').value = draft
     get('#draft').oninput = e => get('#send').disabled = !e.target.value.trim()
     get('#send').onclick = () => {sent++;index++;draw()}
@@ -74,10 +74,10 @@ const listing = appleListing(get('meta[name="mail-man-store"]').content)
 if (listing) {
   document.querySelectorAll('[data-store]').forEach(a => { a.href = listing; a.hidden = false })
   get('header [data-store]').textContent = 'Mac App Store'
-  get('#store-title').textContent = 'Buy it once.'
+  get('#store-title').textContent = '$19.99, once.'
   get('#store-copy').textContent = 'Buy once on the Mac App Store. Apple handles your purchase, installation and updates.'
   get('#where').textContent = 'Mail Man is available exclusively on the Mac App Store for Apple silicon Macs.'
-  get('#subscription-answer').textContent = 'No Mail Man subscription. The Mac app is a one-time purchase. Your existing email service and any paid AI provider you choose have their own terms.'
+  get('#subscription-answer').textContent = 'No Mail Man subscription. The Mac app is a one-time purchase. Your email provider’s usual fees still apply.'
   get('.intro .actions').prepend(get('.intro [data-store]'))
   get('.intro [data-store]').className = 'primary'
   get('.intro [data-store]').textContent = 'View on Mac App Store'

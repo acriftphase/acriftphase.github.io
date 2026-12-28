@@ -1,0 +1,2 @@
+Sitemap: https://acriftphase.github.io/sitemap.xml
+Sitemap: https://acriftphase.github.io/alphalab-docs/sitemap.xml

@@ -85,3 +85,4 @@ if (listing) {
   get('.intro [data-demo]').textContent = 'Try the demo'
   get('.intro small').textContent = 'One-time purchase for Apple silicon Macs.'
 }
+if(location.hash==='#shared-demo' && !demo.open){demo.showModal();start()}

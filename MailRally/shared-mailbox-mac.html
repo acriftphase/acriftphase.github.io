@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft 365 shared mailbox on Mac · Setup, sync and replies</title>
+<meta name="description" content="Check shared mailbox access, diagnose one-way folder sync and test the From address and signature on your Mac.">
+<link rel="canonical" href="https://acriftphase.github.io/MailRally/shared-mailbox-mac.html"><link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#182b49}header,aside{background:#eef5ff}section,nav,footer{max-width:800px;margin:auto;padding:24px}nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav a{color:#13264a;text-decoration:none;font-weight:700}nav a:first-child{margin-right:auto;font-size:22px;letter-spacing:-1px}nav img{vertical-align:middle;margin-right:9px}a{color:#184ec3;text-underline-offset:4px}h1,h2{line-height:1.12;letter-spacing:-.04em;color:#10254a}h1{font-size:clamp(36px,6vw,60px);margin:16px 0}h2{font-size:30px;margin:14px 0}li{padding:5px 0}small{color:#2656bb;font-weight:700;letter-spacing:.08em}section+section{border-top:1px solid #dee8f5}aside{padding:22px;border-radius:20px}.button{display:inline-block;color:white;background:#2058eb;border-radius:12px;padding:11px 17px;font-weight:650;text-decoration:none}main img{width:100%;border-radius:14px}footer{font-size:14px}header section{padding-bottom:34px}
+</style></head><body><header><nav><a href="./"><img src="mark.svg" width="34" alt="">MailRally</a><a href="support.html">Support</a></nav>
+<section><small>MAC GUIDE &nbsp; / &nbsp; MICROSOFT 365</small>
+<h1>Get a shared mailbox working on your Mac</h1>
+<p>You can read support mail, but your teammate can’t see the folder you moved it into. Or you hit Reply and your own name appears. Start with the check that matches your problem.</p>
+<a href="#access">Can’t open it</a> &nbsp; · &nbsp; <a href="#sync">Folders disagree</a> &nbsp; · &nbsp; <a href="#reply">Wrong sender</a></section></header>
+<main><section id="access"><h2>Can’t open the mailbox?</h2>
+<p>Sign into Outlook on the web with your own work account. Follow <a href="https://support.microsoft.com/en-us/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook">Microsoft’s instructions to open a shared mailbox</a>. Your team shouldn’t need to share a password.</p>
+<p>If you can’t open it there, ask your administrator to check that your account has <strong>Full Access</strong> to that address. To send as the mailbox, also ask for <strong>Send As</strong>. Reading and sending are separate permissions. <a href="https://learn.microsoft.com/en-us/office365/admin/email/create-a-shared-mailbox">See Microsoft’s permission guide</a>.</p></section>
+<section id="sync"><h2>Folder changes only show up one way?</h2>
+<p>Use Outlook on the web as a reference. Pick a harmless test message and an existing folder inside the shared mailbox. Leave customer messages alone.</p>
+<ol><li>Move the test message on your Mac. Make sure the destination is inside the shared mailbox, outside any local “On My Mac” folders.</li>
+<li>Refresh the shared mailbox in Outlook on the web. If the message hasn’t moved there after syncing, check the Mac’s connection, mailbox and destination folder first.</li>
+<li>If the web view shows the move but a teammate’s app doesn’t, have them check the same folder in their web view. Compare their app with that result.</li>
+<li>Move the test message back from the web and check both apps again. Note which direction fails and when.</li></ol>
+<p>If it still fails, give your administrator the test time, app versions and direction of the failed move. A new mail app can’t fix a missing permission.</p></section>
+<section id="reply"><h2>Which company will your customer see?</h2>
+<p>Reply to a test message sent to the shared address. Check the From field and signature separately. Send only to a test address you control. Verify what the recipient actually sees. Repeat from your second business.</p>
+<aside><small>TRY IT WITH SAMPLE MAIL</small><h2>Two businesses. Two replies.</h2>
+<p>Answer Rachel as Northstar Ops, then switch to the next business. Watch the address and signature change. The demo uses fictional mail and sends nothing.</p>
+<a class="button" href="./#shared-demo">Try the two-reply test →</a>
+<p>MailRally is in private testing for Apple silicon Macs. Planned US price is $19.99 once, with no subscription.</p></aside>
+<p><img loading="lazy" src="MailRally-Shared.jpg" alt="Sample reply from the Northstar Ops shared address in MailRally"></p>
+<p>In the MailRally test build, connect your work account in <strong>Settings → Accounts &amp; mailboxes</strong>. Enter the shared address under the Microsoft account with access, then choose <strong>Add shared mailbox</strong>. Set a separate signature under <strong>Sending &amp; signatures</strong>.</p>
+<h2>What got in your way?</h2><p>Was it access, sync or the sending address? <a href="mailto:support@riftphase.com?subject=Shared%20mailbox%20guide%20feedback">Tell Rift Phase what happened</a>. If you want a launch notice, please say so. Leave out customer details, screenshots, passwords and message contents.</p></section></main>
+<footer>Rift Phase LLC <a href="./">MailRally</a><a href="privacy.html">Privacy</a></footer></body></html>

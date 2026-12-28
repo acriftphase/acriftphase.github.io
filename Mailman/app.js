@@ -8,7 +8,7 @@ const views = {
 document.querySelectorAll('[data-view]').forEach(button => button.onclick = () => {
   const view = button.dataset.view
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b === button)))
-  shot.src = 'Mail-Man-' + view + '.jpg'
+  shot.src = 'MailRally-' + view + '.jpg'
   shot.alt = views[view][0]
   get('#caption').textContent = views[view][1]
 })
@@ -34,7 +34,7 @@ const messages = [
 let index, sent
 function draw(){
   if(index === messages.length){
-    panel.innerHTML = '<h3 tabindex="-1">Three addresses. No account switching.</h3><p>Mail Man selected the right sender for each reply. Nothing was delivered.</p><p class="result">Simulated replies: '+sent+' &nbsp;·&nbsp; Skipped: '+(3-sent)+'</p><div class="actions"><button class="primary" id="again">Try again</button><button id="done">Done</button></div>'
+    panel.innerHTML = '<h3 tabindex="-1">Three addresses. No account switching.</h3><p>MailRally selected the right sender for each reply. Nothing was delivered.</p><p class="result">Simulated replies: '+sent+' &nbsp;·&nbsp; Skipped: '+(3-sent)+'</p><div class="actions"><button class="primary" id="again">Try again</button><button id="done">Done</button></div>'
     if (listing) {
       const link = document.createElement('a')
       link.href = listing
@@ -61,7 +61,7 @@ function start(){index = 0;sent = 0;draw()}
 document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => {demo.showModal();start()})
 demo.onclose = () => panel.replaceChildren()
 
-// Paste the verified Apple product page or Apple campaign link into the mail-man-store meta tag at launch.
+// Paste the verified Apple product page or Apple campaign link into the mailrally-store meta tag at launch.
 function appleListing(value) {
   try {
     const url = new URL(value)
@@ -70,14 +70,14 @@ function appleListing(value) {
     return url.href
   } catch { return null }
 }
-const listing = appleListing(get('meta[name="mail-man-store"]').content)
+const listing = appleListing(get('meta[name="mailrally-store"]').content)
 if (listing) {
   document.querySelectorAll('[data-store]').forEach(a => { a.href = listing; a.hidden = false })
   get('header [data-store]').textContent = 'Mac App Store'
   get('#store-title').textContent = '$19.99, once.'
   get('#store-copy').textContent = 'Buy once on the Mac App Store. Apple handles your purchase, installation and updates.'
-  get('#where').textContent = 'Mail Man is available exclusively on the Mac App Store for Apple silicon Macs.'
-  get('#subscription-answer').textContent = 'No Mail Man subscription. The Mac app is a one-time purchase. Your email provider’s usual fees still apply.'
+  get('#where').textContent = 'MailRally is available exclusively on the Mac App Store for Apple silicon Macs.'
+  get('#subscription-answer').textContent = 'No MailRally subscription. The Mac app is a one-time purchase. Your email provider’s usual fees still apply.'
   get('.intro .actions').prepend(get('.intro [data-store]'))
   get('.intro [data-store]').className = 'primary'
   get('.intro [data-store]').textContent = 'View on Mac App Store'

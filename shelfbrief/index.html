@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://acriftphase.github.io/shelfbrief/">
+<meta property="og:url" content="https://acriftphase.github.io/shelfbrief/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelfbrief · See which retailers are sold out of your products</title>
+<meta name="description" content="Shelfbrief checks retail partners’ online stores daily and emails your wholesale team a weekly list of products to follow up on. Check one product free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23182e30'/%3E%3Cpath fill='%23d8fa7d' d='M5 24h22v3H5zM6 8h5v13H6zm8-3h5v16h-5zm8 7h4v9h-4z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f2d;--green:#11644c;--soft:#435d57;--muted:#546862;--line:#d4ded7;--lime:#d1fc81;--white:#fff;--paper:#fcfdf9;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;scroll-behavior:smooth;scroll-padding:20px}
+body{margin:0;background:var(--paper);font:1.0625rem/1.56 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #d07712;outline-offset:5px;border-radius:3px}
+h1,h2,h3,p,ul,blockquote,figure{margin:0}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.05}
+p{color:var(--soft)}
+.wrap{width:min(1180px,89%);margin-inline:auto}
+.bar,.logo,nav,.actions,.flex,.tabs,.status,.byline,.step,.notehead,.price,.pill,.btn{display:flex;align-items:center}
+.bar,.flex,.notehead,footer .wrap{justify-content:space-between}
+.bar{height:85px;border-bottom:1px solid var(--line)}
+.logo{gap:9px;font-size:1.5rem;letter-spacing:-.055em;font-weight:750;text-decoration:none}
+.logo svg{width:32px}
+nav{gap:30px}
+nav a{font-size:.96rem;text-decoration:none;font-weight:550}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;justify-content:center;gap:10px;border:1px solid transparent;background:var(--ink);color:white;padding:15px 23px;border-radius:9px;line-height:1.35;font-size:1.025rem;text-decoration:none;font-weight:600;letter-spacing:-.015em;transition:background .18s,transform .18s}
+.btn:hover,nav a.btn:hover{background:#255951;text-decoration:none;transform:translateY(-1px)}
+.bar .btn{font-size:.94rem;padding:11px 17px}
+.label{font:600 .8rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--green)}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:5%;align-items:center;padding:clamp(56px,5.7vw,86px) 0}
+h1{font-size:clamp(3.45rem,5.25vw,4.78rem);line-height:1.035;letter-spacing:-.055em;font-weight:620;margin:20px 0 23px;text-wrap:balance}
+h1 em{font:italic 1.055em/1 var(--serif);color:#106347;letter-spacing:-.043em;word-spacing:.025em;white-space:nowrap}
+.intro{font-size:clamp(1.1rem,1.45vw,1.24rem);line-height:1.5;max-width:490px;letter-spacing:-.012em}
+.actions{gap:23px;margin:30px 0 15px;flex-wrap:wrap}
+.actions a+a{font-size:.98rem;font-weight:600}
+small,.fine{display:block;font-size:.91rem;color:var(--muted);line-height:1.55}
+.case{isolation:isolate;position:relative;background-color:#dfeee5;background-image:linear-gradient(#58917015 1px,transparent 1px),linear-gradient(90deg,#58917015 1px,transparent 1px);background-size:27px 27px;border-radius:24px;overflow:hidden;padding:24px clamp(20px,2.3vw,36px) 26px}
+.case .label{font-size:.77rem;letter-spacing:.06em;color:#245843}
+.case time{font-size:.86rem;color:#3e5e52}
+.item{display:grid;grid-template-columns:46% 1fr;align-items:center;padding:1px 0 0}
+.item svg{display:block;width:120%;margin-left:-14%;margin-top:-3%}
+.item h2{font-size:clamp(1.7rem,2.35vw,2.1rem);line-height:1.07;font-weight:620}
+.item p{font-size:1rem;font-weight:530;margin:0 0 5px}
+.code{display:block;font:500 .81rem ui-monospace,Menlo,monospace;letter-spacing:.05em;color:#456356;margin-top:13px}
+.stock{border:1px solid #cbdcd0;border-radius:14px;background:var(--white);padding:0 20px;box-shadow:0 5px 14px #123c2510}
+.status{justify-content:space-between;gap:9px;padding:14px 0}
+.status+.status{border-top:1px solid #e2e9e3}
+.status b,.status span{display:block}
+.status b{letter-spacing:-.025em;font-size:1.05rem;line-height:1.3}
+.status span{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+.pill{display:inline-flex;flex:none;white-space:nowrap;font-size:.875rem;font-weight:610;border-radius:7px;padding:5px 10px;line-height:1.4;color:#126046;background:#e0f4e8;text-decoration:none;gap:6px}
+.out{color:#993719;background:#ffebe0}
+.pill:hover{text-decoration:underline;text-underline-offset:2px}
+.step{gap:11px;align-items:flex-start;margin:18px 1px 0;font-size:.99rem;color:#214336;line-height:1.45}
+.step svg{width:22px;flex:none;margin-top:1px}
+h2{font-size:clamp(2.4rem,3.7vw,3.45rem);font-weight:580;text-wrap:balance;line-height:1.09}
+h3{font-size:1.27rem;font-weight:640;letter-spacing:-.025em;line-height:1.25}
+.how{border-top:1px solid var(--line);padding:50px 0 68px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.flow h3{margin:16px 0 9px}
+.flow p{font-size:1.015rem;line-height:1.55}
+.flow svg{display:block;width:32px;height:32px;stroke:var(--green);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.report{padding:clamp(54px,6.4vw,92px) 0;background:#123531;color:white}
+.report .wrap{display:grid;grid-template-columns:.82fr 1.25fr;gap:7%;align-items:center}
+.report .label{color:var(--lime)}
+.report h2{margin:18px 0 19px;max-width:450px}
+.report .context p{color:#d4e3dc;line-height:1.55;max-width:395px}
+.tabs{gap:6px;flex-wrap:wrap;margin-top:28px}
+.tabs button{border:1px solid #74958c;color:#fff;padding:9px 14px;background:transparent;border-radius:8px;font-weight:550;font-size:.94rem}
+.tabs button:hover{background:#27504a}
+.tabs [aria-pressed="true"],.tabs [aria-pressed="true"]:hover{color:#18372f;background:var(--lime);border-color:var(--lime)}
+.tabs[hidden],[hidden]{display:none!important}
+.context small{color:#aac2b9;margin-top:20px;max-width:365px;font-size:.86rem}
+.mail{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #071a1930}
+.byline{gap:10px;padding:15px 25px;background:#f0f5f1;font-size:.94rem}
+.byline time{font-size:.85rem;margin-left:auto;color:#466358}
+.byline svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.letter{padding:26px 28px}
+.letter h3{font-size:clamp(1.42rem,2.2vw,1.8rem);line-height:1.2;text-wrap:balance}
+.letter p{font-size:1rem;margin:9px 0 15px}
+.listrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-top:1px solid #dce4df;padding:14px 0;gap:14px}
+.listrow b{line-height:1.25;font-size:1rem;letter-spacing:-.015em}
+.listrow small{font:400 .8rem/1.4 ui-monospace,Menlo,monospace;margin-top:3px}
+.listrow a{font-size:.9rem;font-weight:570;color:var(--green)}
+.listrow a:first-of-type{color:#a0391e}
+.note{margin-top:7px;padding:16px 18px;background:#eef5ed;border-radius:11px}
+.notehead{gap:8px;font-size:.9rem;font-weight:650}
+.copy{display:flex;align-items:center;gap:6px;padding:4px 0;background:transparent;border:none;font-size:.89rem;color:var(--green);font-weight:600}
+.copy:hover{text-decoration:underline}
+.copy svg{width:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+blockquote{color:#243e36;line-height:1.5;margin-top:7px;font-size:1rem}
+.plans{display:grid;grid-template-columns:.98fr 1.02fr;align-items:center;gap:8%;padding:clamp(60px,7vw,100px) 0}
+.plans h2{margin:16px 0 18px}
+.plans .pitch p{max-width:480px}
+.pitch .btn{margin:24px 0 13px}
+.pricebox{border:1px solid #c7d6ca;border-radius:18px;background:white;padding:clamp(24px,3vw,42px)}
+.price{gap:10px;margin:15px 0 20px}
+.price strong{font-size:3.7rem;line-height:1;letter-spacing:-.065em}
+.price span{color:var(--soft);font-size:1rem}
+.pricebox ul{list-style:none;padding:0 0 15px;border-bottom:1px solid var(--line);margin-bottom:19px}
+.pricebox li{margin:10px 0;display:flex;gap:12px;font-size:1.015rem}
+.pricebox li::before{content:"✓";color:var(--green);font-weight:700}
+#billing{display:flex;flex-wrap:wrap;gap:5px 8px;font-size:1rem;margin-bottom:8px}
+#billing a{font-weight:600;color:var(--green)}
+.pricebox small{font-size:.875rem}
+.faq{border-top:1px solid var(--line);padding:62px 0 85px;display:grid;grid-template-columns:1fr 1.55fr;gap:6%}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+details:first-child{padding-top:2px}
+summary{list-style:none;font-size:1.1rem;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.4rem;font-weight:400;line-height:1}
+details[open] summary:after{content:'−'}
+details p{margin:12px 24px 5px 0;font-size:1rem}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:15px;padding:26px 0 36px;color:var(--soft);font-size:.94rem}
+@media(max-width:1040px){
+ .wrap{width:91%}.hero{gap:3%}.hero h1{font-size:clamp(3.05rem,5.7vw,3.68rem)}
+ .actions{gap:15px}.actions a:first-child{padding:14px 16px}
+ .report .wrap{grid-template-columns:1fr 1.42fr;gap:4%}
+ .letter{padding:22px}.tabs button{padding:8px 10px}.listrow{gap:9px}
+}
+@media(max-width:850px){
+ .wrap{width:min(90%,650px)}.hero,.report .wrap,.plans,.faq{grid-template-columns:1fr;gap:38px}
+ .hero{padding:44px 0}.hero h1{font-size:clamp(2.95rem,8.25vw,4rem);max-width:630px;margin:15px 0 18px}
+ .intro{max-width:600px}.bar{height:73px}.bar nav a:not(.btn){display:none}
+ .case{padding:23px clamp(17px,5vw,38px)}.item{grid-template-columns:45% 1fr}
+ .item svg{max-height:220px}.item h2{font-size:clamp(1.5rem,5vw,2.1rem)}
+ .flow{grid-template-columns:1fr;gap:30px}.flow article{display:grid;grid-template-columns:35px 1fr;column-gap:15px}
+ .flow svg{grid-row:1/3}.flow h3{margin:1px 0 6px}
+ .how{padding:40px 0 50px}.report .context p,.context small,.plans .pitch p{max-width:none}
+ .report h2{max-width:600px}.tabs{margin-top:22px}.context small{margin-top:14px}.report .wrap{gap:23px}
+ .plans,.faq{padding:48px 0;gap:28px}
+}
+@media(max-width:525px){
+ .logo{font-size:1.27rem;gap:7px}.logo svg{width:28px}.bar .btn{font-size:.88rem;padding:10px 13px}
+ .hero h1{font-size:clamp(2.5rem,10.7vw,3.34rem);line-height:1.055}
+ .hero{padding:30px 0;gap:22px}.actions{margin:21px 0 11px;gap:14px}.actions a.btn{font-size:.96rem;padding:14px}
+ .actions a+a{font-size:.94rem}.intro{font-size:1.065rem}.case{padding:17px 15px 19px;border-radius:17px}
+ .case time,.case .label{font-size:.76rem}.item{padding-block:8px}.item p{font-size:.88rem}.item h2{font-size:1.38rem}.item .code{font-size:.72rem;margin-top:9px}
+ .stock{padding:0 12px}.status{padding:12px 0}.status b{font-size:.93rem}.status span{font-size:.8rem}
+ .pill{font-size:.82rem;padding:5px 8px}.step{font-size:.94rem;gap:8px;margin-top:14px}
+ .byline{padding:13px 16px;font-size:.87rem;gap:7px}.byline time{font-size:.77rem}
+ .letter{padding:20px 16px}.listrow{grid-template-columns:1fr 1fr;gap:9px}.listrow>div{grid-column:1/-1}
+ .note{padding:12px}.notehead{font-size:.86rem}.tabs button{font-size:.88rem;padding:9px 12px}
+ .pricebox{padding:23px 18px}.pitch .btn{width:100%}footer .wrap{font-size:.89rem}
+}
+@media(max-width:380px){
+ .hero .actions{gap:12px}.actions a.btn{width:100%}.actions a+a{margin:auto}
+ .case time{font-size:.71rem}.item .code{font-size:.65rem}.item h2{font-size:1.19rem}.byline svg{display:none}
+ .notehead{flex-wrap:wrap}.tabs button{padding:9px}.status{gap:5px}.pill{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="bar wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#182e30"/><path fill="#cffa77" d="M5 24h22v3H5zM6 8h5v13H6zm8-3h5v16h-5zm8 7h4v9h-4z"/></svg>Shelfbrief</a>
+ <nav aria-label="Main"><a href="#how">How it works</a><a href="#report">Sample email</a><a href="#plan">Pricing</a><a class="btn" href="#check">Free stock check</a></nav>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="headline">
+ <div>
+  <div class="label">For brands that sell wholesale</div>
+  <h1 id="headline">Which retailers are <em>sold out</em> of your products?</h1>
+  <p class="intro">Shelfbrief checks your retailers’ sites daily. Get a weekly email listing what’s sold out there but in stock on your site, plus a reorder note you can send the buyer.</p>
+  <div class="actions"><a class="btn" href="#check">Check one product free</a><a href="#report">Sample email</a></div>
+  <small>$49/month for 10 listings. No app or login needed.</small>
+ </div>
+ <figure class="case" aria-label="A real example from public online stores">
+  <div class="flex"><span class="label">Sample stock check</span><time datetime="2026-12-29">Dec 29, 2026</time></div>
+  <div class="item">
+   <svg aria-hidden="true" viewBox="0 0 250 191" fill="none">
+    <defs>
+     <linearGradient id="carton" x1="20" y1="10" x2="100" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#f7b559"/><stop offset="1" stop-color="#d47635"/></linearGradient>
+     <linearGradient id="wood"><stop stop-color="#8c3d21"/><stop offset=".55" stop-color="#ae5830"/><stop offset="1" stop-color="#8d361d"/></linearGradient>
+     <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#fff6df"/><stop offset="1" stop-color="#f3d9a5"/></linearGradient>
+     <filter id="shadow" x="-40%" y="-70%" width="200%" height="240%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <ellipse cx="117" cy="169" rx="86" ry="7" fill="#264c3d" opacity=".17" filter="url(#shadow)"/>
+    <g transform="translate(53 1) rotate(-12 58 90)">
+     <path d="M26 19 38 11H92L81 19Z" fill="#f6d293"/>
+     <path d="M81 19 92 11V158L81 166Z" fill="url(#wood)"/>
+     <path d="M26 19H81V166H26Z" fill="url(#carton)"/>
+     <path d="M26 33H81V149H26Z" fill="url(#sand)"/>
+     <path d="M81 33 92 25V141L81 149Z" fill="#c7a56d"/>
+     <path d="M30 38H77V144H30Z" stroke="#72512f" stroke-width=".8"/>
+     <text text-anchor="middle" x="53.5" y="52" font-family="Georgia,serif" font-size="10" fill="#312f20">Golden</text><text text-anchor="middle" x="53.5" y="62" font-family="Georgia,serif" font-size="10" fill="#312f20">Coast</text>
+     <circle cx="55" cy="86" r="13" fill="#ef9043"/>
+     <path d="M30 83Q43 91 55 99T77 105V119H30Z" fill="#95a47b"/>
+     <path d="M77 91Q66 90 59 101T30 117V124H77Z" fill="#2b5744"/>
+     <path d="M30 99Q39 100 51 110T77 120V125H30Z" fill="#1a4039"/>
+     <path d="M31 111Q42 111 51 115T75 122M31 117Q44 116 63 124" stroke="#f3c378" stroke-width=".95"/>
+     <text text-anchor="middle" x="53.5" y="137" font-family="Arial,sans-serif" font-size="5.5" letter-spacing="1" fill="#3c382c">INCENSE</text>
+     <path d="M26 19H81V166M26 22V165" stroke="#ffe0ae" stroke-width="1.1" opacity=".6"/>
+    </g>
+    <g transform="translate(158 167) rotate(17)" stroke-linecap="round">
+     <path d="M0 0 -10 -128 M5 0 5 -131 M9 0 18 -120 M-4 0 -18 -112" stroke="#a76735" stroke-width="2.6"/>
+     <path d="M-2 -27 -10 -128 M5 -29 5 -131 M11 -27 18 -120 M-7 -28 -18 -112" stroke="#4d382c" stroke-width="3.6"/>
+     <path d="M-7 -38L12 -38 M-7 -35L12 -35 M-7 -32L12 -32" stroke="#e3a95d" stroke-width="2.5"/>
+    </g>
+    <path d="M197 38C213 28 194 24 203 16C208 12 210 9 207 6M196 33C195 28 191 24 196 20" stroke="#689780" stroke-linecap="round" stroke-width="1.5"/>
+    <circle cx="201" cy="43" r="2.4" fill="#e87232"/>
+   </svg>
+   <div><p>P.F. Candle Co.</p><h2>Golden Coast<br>Incense Sticks</h2><span class="code">UPC 855111006706</span></div>
+  </div>
+  <div class="stock">
+   <div class="status"><div><span>Retailer’s website</span><b>Boston General Store</b></div><a class="pill out" aria-label="Sold out on the check date. Open Boston General Store’s listing" href="https://www.bostongeneralstore.com/products/golden-coast-incense-sticks" target="_blank" rel="noopener">Sold out</a></div>
+   <div class="status"><div><span>Brand’s website</span><b>P.F. Candle Co.</b></div><a class="pill" aria-label="In stock on the check date. Open P.F. Candle Co.’s listing" href="https://pfcandleco.com/products/golden-coast-incense" target="_blank" rel="noopener">In stock</a></div>
+  </div>
+  <figcaption class="step">
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg>
+   <span><b>Ask the buyer</b> &nbsp;“Is Golden Coast already on order, or would you like a restock quote?”</span>
+  </figcaption>
+ </figure>
+</section>
+<section class="how wrap" id="how" aria-label="How it works">
+ <div class="flow">
+  <article><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11v13h22V11M2 11l3-7h18l3 7M2 11a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M8 11l1-7m5 7V4m6 7-1-7M7 24v-6h6v6m4-6h4"/></svg>
+   <h3>Pick the products that matter</h3>
+   <p>Send us your bestsellers and the retailers that carry them. We match barcodes to make sure we’re checking the same size, scent or shade.</p>
+  </article>
+  <article><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="3"/><path d="m3 7 11 9L25 7M3 22l8-8m14 8-8-8"/></svg>
+   <h3>Skip the daily store checks</h3>
+   <p>We check both sites every day. Your weekly email shows what sold out, what’s back in stock and links to both product pages.</p>
+  </article>
+  <article><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m3 8 11-5 11 5v12l-11 5-11-5Z M3 8l11 5 11-5M14 13v12M9 5.5l11 5v5"/></svg>
+   <h3>Ask about a reorder</h3>
+   <p>While a listing says “sold out,” shoppers can’t buy there. Check your open orders. If nothing’s on the way, use the draft note to offer a restock.</p>
+  </article>
+ </div>
+</section>
+<section class="report" id="report" aria-labelledby="report-heading">
+ <div class="wrap">
+  <div class="context">
+   <div class="label">Shelfbrief for wholesale teams</div>
+   <h2 id="report-heading">See what lands in your inbox.</h2>
+   <p>Choose a sample, check both product pages and copy the note if you want to follow up. You decide who to contact. We never email your buyers.</p>
+   <div class="tabs" role="group" aria-label="Choose an example" hidden>
+    <button type="button" data-example="home" aria-controls="home" aria-pressed="true">Home goods</button>
+    <button type="button" data-example="beauty" aria-controls="beauty" aria-pressed="false">Beauty</button>
+    <button type="button" data-example="food" aria-controls="food" aria-pressed="false">Food</button>
+   </div>
+   <small>Based on public listings checked December 29, 2026. Stock can change. No affiliation implied.</small>
+  </div>
+  <div class="mail">
+   <div class="byline"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.7" y="4" width="20.6" height="16" rx="3"/><path d="m2 6 10 8L22 6"/></svg><b>Shelfbrief Weekly</b><time datetime="2026-12-29">Dec 29, 2026</time></div>
+   <div aria-live="polite" aria-atomic="true" id="examples">
+    <article class="letter" id="home"><h3>Two scents sold out online</h3><p>These incense sticks were sold out at Boston General Store and available on the P.F. Candle Co. website.</p>
+     <div class="listrow"><div><b>Amber &amp; Moss Incense</b><small>UPC 855111006683</small></div>
+      <a target="_blank" rel="noopener" href="https://www.bostongeneralstore.com/products/amber-moss-incense-sticks" aria-label="Amber &amp; Moss Incense at Boston General Store, sold out on the check date">Retailer · Sold out</a>
+      <a target="_blank" rel="noopener" href="https://pfcandleco.com/products/amber-moss-incense" aria-label="Amber &amp; Moss Incense at P.F. Candle Co., available on the check date">Brand · In stock</a>
+     </div>
+     <div class="listrow"><div><b>Golden Coast Incense</b><small>UPC 855111006706</small></div>
+      <a target="_blank" rel="noopener" href="https://www.bostongeneralstore.com/products/golden-coast-incense-sticks" aria-label="Golden Coast Incense at Boston General Store, sold out on the check date">Retailer · Sold out</a>
+      <a target="_blank" rel="noopener" href="https://pfcandleco.com/products/golden-coast-incense" aria-label="Golden Coast Incense at P.F. Candle Co., available on the check date">Brand · In stock</a>
+     </div>
+     <div class="note"><div class="notehead">Suggested buyer note</div><blockquote>Hi, I saw Amber &amp; Moss and Golden Coast incense listed as sold out online. Do you already have both on order, or would you like a restock quote?</blockquote></div>
+    </article>
+    <article class="letter" id="beauty" hidden><h3>Two hair products sold out online</h3><p>The Detox Market listed both items as sold out. RŌZ showed both available.</p>
+     <div class="listrow"><div><b>Foundation Mask</b><small>UPC 850058671086</small></div>
+      <a target="_blank" rel="noopener" href="https://www.thedetoxmarket.com/products/roz-foundation-mask" aria-label="Foundation Mask at The Detox Market, sold out on the check date">Retailer · Sold out</a>
+      <a target="_blank" rel="noopener" href="https://rozhair.com/products/foundation-mask" aria-label="Foundation Mask at RŌZ, available on the check date">Brand · In stock</a>
+     </div>
+     <div class="listrow"><div><b>Willow Glen Treatment Oil</b><small>UPC 850058671246</small></div>
+      <a target="_blank" rel="noopener" href="https://www.thedetoxmarket.com/products/roz-willow-glen-treatment-oil-v2" aria-label="Willow Glen Treatment Oil at The Detox Market, sold out on the check date">Retailer · Sold out</a>
+      <a target="_blank" rel="noopener" href="https://rozhair.com/products/willow-glen" aria-label="Willow Glen Treatment Oil at RŌZ, available on the check date">Brand · In stock</a>
+     </div>
+     <div class="note"><div class="notehead">Suggested buyer note</div><blockquote>Hi, I noticed the Foundation Mask and Willow Glen Treatment Oil were sold out on your site. Are more units on the way, or would you like me to check our next ship date?</blockquote></div>
+    </article>
+    <article class="letter" id="food" hidden><h3>Demon Reaper sold out online</h3><p>Heat Hot Sauce listed the sauce as sold out. Angry Goat Pepper Co. showed the same bottle in stock.</p>
+     <div class="listrow"><div><b>Demon Reaper Hot Sauce</b><small>UPC 706795003942</small></div>
+      <a target="_blank" rel="noopener" href="https://heathotsauce.com/products/demon-reaper" aria-label="Demon Reaper Hot Sauce at Heat Hot Sauce, sold out on the check date">Retailer · Sold out</a>
+      <a target="_blank" rel="noopener" href="https://www.angrygoatpepperco.com/products/demon-reaper-hot-sauce" aria-label="Demon Reaper Hot Sauce at Angry Goat Pepper Co., available on the check date">Brand · In stock</a>
+     </div>
+     <div class="note"><div class="notehead">Suggested buyer note</div><blockquote>Hi, I saw Demon Reaper was sold out on your site. Are you planning to restock it? I can send case pricing and our next ship date.</blockquote></div>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="plans wrap" id="plan" aria-label="Free check and pricing">
+ <div class="pitch" id="check">
+  <div class="label">Free one-time check</div>
+  <h2>Try it on your own product.</h2>
+  <p>Email us a link to one product on your site and the name of a retailer that carries it. We’ll check whether we can match the two Shopify listings and email you what we find.</p>
+  <a class="btn" id="coverage" href="mailto:support@riftphase.com?subject=Free%20Shelfbrief%20stock%20check&amp;body=Hi%20Shelfbrief%2C%0A%0APlease%20compare%20this%20product%20with%20a%20retailer%20listing.%0A%0AMy%20product%20link%3A%20%0ARetailer%20name%20or%20link%3A%20%0A">Email us for a free check</a>
+  <small>Opens your email app. No card required.<br>Or write to <a href="mailto:support@riftphase.com?subject=Free%20Shelfbrief%20stock%20check" data-coverage>support@riftphase.com</a>.</small>
+ </div>
+ <div class="pricebox">
+  <div class="label">Ongoing monitoring</div>
+  <div class="price"><strong>$49</strong><span>USD per month</span></div>
+  <ul>
+   <li>10 product listings across up to 3 retailers</li>
+   <li>Daily checks of supported Shopify stores</li>
+   <li>Weekly email with stock changes, links and draft reorder notes</li>
+  </ul>
+  <div id="billing"><b>Already confirmed your listings?</b> <a href="https://buy.stripe.com/4gM3cva0E5cF385f4i0kE00" target="_blank" rel="noopener">Subscribe with Stripe</a></div>
+  <small>Renews monthly plus applicable tax. To cancel, email support@riftphase.com before your next renewal.</small>
+ </div>
+</section>
+<section class="faq wrap" id="faq" aria-labelledby="faq-head">
+ <h2 id="faq-head">Before you start</h2>
+ <div>
+  <details open><summary>What counts as one listing?</summary><p>One product at one retailer. Watching the same product at three retailers uses three of your ten listings.</p></details>
+  <details><summary>Which websites can you check?</summary><p>We compare public Shopify product pages on your site and your retailers’ sites. We need a matching barcode and readable availability on both pages. We’ll check those details for you before you subscribe.</p></details>
+  <details><summary>Does a sold-out listing mean a buyer needs to reorder?</summary><p>Sometimes the next shipment is already on its way, or the retailer has stopped carrying the item. We can see online availability. Only you and your buyer can confirm purchase orders, warehouse quantities and store shelf stock.</p></details>
+  <details><summary>What if only one size or color sells out?</summary><p>We flag a retailer page when every option on it shows unavailable and the matching item is available on your website. If a page stops loading, we flag it for review and leave it out of the sold-out count.</p></details>
+  <details><summary>Do I have to connect Shopify or share a password?</summary><p>No. You send public links, and we handle the checks. Your team decides whether to contact each retailer. Shelfbrief never sends a note to your buyer.</p></details>
+  <details><summary>How do you measure site activity?</summary><p>We count page views and clicks on sample links, free check emails and checkout. Our counters store totals and the latest event time, without cookies or visitor profiles. Stripe handles payments on its own site.</p></details>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Shelfbrief by Rift Phase LLC</span><a href="mailto:support@riftphase.com">support@riftphase.com</a></div></footer>
+<script>
+(()=>{
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver)return;
+ const suffix=new URLSearchParams(location.search).get('qa')==='1'?'&qa=1':'';
+ function count(name){
+   try{
+     const path='https://shelfbrief.inwardchick13.chatgpt.site/activity?event='+name+suffix;
+     fetch(path,{method:'POST',mode:'cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+   }catch{}
+ }
+ function visible(){
+   if(document.visibilityState!=='visible')return;
+   document.removeEventListener('visibilitychange',visible);
+   count('views');
+ }
+ document.addEventListener('visibilitychange',visible);
+ visible();
+ document.addEventListener('click',e=>{
+   if(!e.isTrusted)return;
+   const a=e.target.closest('a');
+   if(!a)return;
+   if(a.id==='coverage'||a.hasAttribute('data-coverage'))count('coverage');
+   else if(a.hostname==='buy.stripe.com')count('checkouts');
+   else if(a.hash==='#report')count('samples');
+ },true);
+})();
+
+(()=>{
+ const tabs=document.querySelector('.tabs');
+ const options=Array.from(tabs.querySelectorAll('button'));
+ const letters=Array.from(document.querySelectorAll('.letter'));
+ tabs.hidden=false;
+ function showExample(btn){
+   options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   letters.forEach(mail=>mail.hidden=mail.id!==btn.dataset.example);
+ }
+ const initial=new URLSearchParams(location.search).get('example');
+ showExample(options.find(btn=>btn.dataset.example===initial)||options[0]);
+ options.forEach(btn=>btn.addEventListener('click',()=>{
+   showExample(btn);
+   const url=new URL(location.href);
+   url.searchParams.set('example',btn.dataset.example);
+   url.hash='report';
+   history.replaceState(null,'',url);
+ }));
+ for(const letter of letters){
+   const note=letter.querySelector('blockquote');
+   const copy=document.createElement('button');
+   copy.type='button';
+   copy.className='copy';
+   copy.innerHTML='<svg viewBox="0 0 22 22" aria-hidden="true"><rect x="7" y="7" width="12" height="13" rx="2"/><path d="M4 15H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy note</span>';
+   const label=copy.querySelector('span');
+   let timer;
+   copy.addEventListener('click',async()=>{
+     try{await navigator.clipboard.writeText(note.textContent);label.textContent='Copied'}
+     catch{
+       const selected=window.getSelection(),range=document.createRange();
+       range.selectNodeContents(note);selected.removeAllRanges();selected.addRange(range);
+       label.textContent='Text selected';
+     }
+     clearTimeout(timer);timer=setTimeout(()=>label.textContent='Copy note',2600);
+   });
+   letter.querySelector('.notehead').append(copy);
+ }
+})();
+
+</script>
+</body></html>
